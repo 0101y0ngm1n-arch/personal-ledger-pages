@@ -1,8 +1,8 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "c7496249ed9de85b";
+const cacheName = prefix + "6d850571f5bc7a4c";
 const shell = new URL('./', self.registration.scope).href;
-const assets = new Set(["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/index-BjGcR6nQ.css","assets/index-B8ZRoxG3.js","assets/real-mode-BBeZClmU.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, shell).href));
+const assets = new Set(["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/index-BcPyQMPv.css","assets/index-C9mtzxtX.js","assets/real-mode-C-eGAZwE.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, shell).href));
 self.addEventListener('install', event => event.waitUntil(caches.open(cacheName).then(cache => cache.addAll([...assets]))));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {
