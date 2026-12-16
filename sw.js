@@ -1,8 +1,8 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "62253a2aaaa5ee40";
+const cacheName = prefix + "cf20dcf482c8147b";
 const shell = new URL('./', self.registration.scope).href;
-const assets = new Set(["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/index-Dj8OeBpW.css","assets/index-BrmRGqXl.js","assets/real-mode-Djnkjlxm.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, shell).href));
+const assets = new Set(["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/index-Dj8OeBpW.css","assets/index-DvkfqsHb.js","assets/real-mode-cA7p51B0.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, shell).href));
 self.addEventListener('install', event => event.waitUntil(caches.open(cacheName).then(cache => cache.addAll([...assets]))));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {
@@ -14,4 +14,31 @@ self.addEventListener('fetch', event => {
   event.respondWith(caches.open(cacheName).then(async cache => {
     return await cache.match(navigation ? shell : url.href) || fetch(event.request);
   }));
+});
+self.addEventListener('push', event => {
+  let payload;
+  try { payload = event.data?.json(); } catch {}
+  const body = typeof payload?.body === 'string' ? payload.body : '장부에 새 소식이 있어요.';
+  const page = payload?.page === 'review' ? 'review' : 'transactions';
+  event.waitUntil(self.registration.showNotification('나만의 장부', {
+    body, data: { page }, icon: new URL('icon-192.png', shell).href
+  }));
+});
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const page = event.notification.data?.page === 'review' ? 'review' : 'transactions';
+  const destination = new URL('#' + page, shell).href;
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const window of windows) {
+      const url = new URL(window.url);
+      url.hash = '';
+      if (url.href !== shell && url.href !== new URL('index.html', shell).href) continue;
+      const opened = window.url === destination ? window : await window.navigate(destination);
+      if (!opened) continue;
+      opened.postMessage('ledger-notification-opened');
+      return opened.focus();
+    }
+    return self.clients.openWindow(destination);
+  })());
 });
