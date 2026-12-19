@@ -1,9 +1,9 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "14953d9607ca9378";
+const cacheName = prefix + "63b993e4a17a158e";
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
-const assets = new Set(["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/index-Cd1GeGRN.css","assets/index-BG4ueGGE.js","assets/real-mode-CyhTfoYC.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, shell).href));
+const assets = new Set(["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/index-Ba2GkT-D.css","assets/index-Cyh-GN99.js","assets/real-mode-D4yhZhje.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, shell).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   await cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })));
@@ -32,7 +32,7 @@ self.addEventListener('push', event => {
   try { payload = event.data?.json(); } catch {}
   const body = typeof payload?.body === 'string' ? payload.body : '장부에 새 소식이 있어요.';
   const page = payload?.page === 'review' ? 'review' : 'transactions';
-  event.waitUntil(self.registration.showNotification('나만의 장부', {
+  event.waitUntil(self.registration.showNotification('초호기', {
     body, data: { page }, icon: new URL('icon-192.png', shell).href
   }));
 });
