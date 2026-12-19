@@ -1,9 +1,9 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "25997dec14cdfeb3";
+const cacheName = prefix + "919f66f5aa3f6aac";
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
-const assets = new Set(["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/index-BzBCIENu.css","assets/index-CUukZgtu.js","assets/real-mode-Cca8ZL1W.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, shell).href));
+const assets = new Set(["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/index-CenHCln4.css","assets/index-CTsmwAph.js","assets/real-mode-CPj_kJ9n.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, shell).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   await cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })));
@@ -17,9 +17,14 @@ self.addEventListener('fetch', event => {
   if (event.request.mode === 'navigate') {
     url.search = '';
     if (url.href !== shell && url.href !== index) return;
-    event.respondWith(fetch(event.request, { cache: 'no-cache' }).catch(async () => {
-      return await caches.match(shell, { cacheName }) || Response.error();
-    }));
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(event.request, { cache: 'no-store' });
+        if (response.ok || response.status < 500) return response;
+      } catch {}
+      const cache = await caches.open(cacheName);
+      return await cache.match(index) || await cache.match(shell) || Response.error();
+    })());
     return;
   }
   if (!assets.has(url.href)) return;
@@ -44,6 +49,8 @@ self.addEventListener('notificationclick', event => {
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const window of windows) {
       const url = new URL(window.url);
+      if (url.searchParams.get('view') === 'pickle') continue;
+      url.search = '';
       url.hash = '';
       if (url.href !== shell && url.href !== index) continue;
       const opened = window.url === destination ? window : await window.navigate(destination);

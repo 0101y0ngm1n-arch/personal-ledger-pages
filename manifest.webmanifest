@@ -3,7 +3,7 @@
   "short_name": "초호기",
   "lang": "ko",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./index.html?launch=unit01",
   "scope": "./",
   "display": "standalone",
   "theme_color": "#2c154e",
