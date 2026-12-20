@@ -1,9 +1,9 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "0884faae23509bea";
+const cacheName = prefix + "cba17061cc9a657e";
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
-const assets = new Set(["./","index.html","manifest.webmanifest?install=unit01-icon","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","assets/index-PZZkdLy7.css","assets/index-Dwnll8pJ.js","assets/real-mode-Cmd-zlQg.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, shell).href));
+const assets = new Set(["./","index.html","manifest.webmanifest?install=unit01-icon","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","assets/index-Dhc1CbZw.css","assets/index-qH9qzzDy.js","assets/real-mode-DHxI_drh.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, shell).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   await cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })));
