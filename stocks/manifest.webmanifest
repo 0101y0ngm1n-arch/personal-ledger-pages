@@ -1,0 +1,14 @@
+{
+  "name": "2호기",
+  "short_name": "2호기",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./index.html#holdings",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#bc253b",
+  "background_color": "#f2eafa",
+  "icons": [
+    { "src": "../unit02-stock-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" }
+  ]
+}

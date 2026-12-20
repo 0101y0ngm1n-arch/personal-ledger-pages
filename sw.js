@@ -1,9 +1,12 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "f3be209bfe0661cb";
+const cacheName = prefix + "2d0050111185e75b";
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
-const assets = new Set(["./","index.html","manifest.webmanifest?install=unit01-icon","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","assets/index-BG7CcPnz.css","assets/index-B1G5b4EK.js","assets/real-mode-B1D-rx8S.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, shell).href));
+const stocks = false;
+const root = new URL(stocks ? '../' : './', shell);
+const assets = new Set(["./","index.html","manifest.webmanifest?install=unit01-icon","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","assets/main-51iHJj9Z.css","assets/main-CrjXZpDf.js","assets/real-mode-Qg1_QF4T.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, root).href));
+function notificationPage(value) { return stocks ? 'holdings' : value === 'review' ? 'review' : 'transactions'; }
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   await cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })));
@@ -35,15 +38,16 @@ self.addEventListener('fetch', event => {
 self.addEventListener('push', event => {
   let payload;
   try { payload = event.data?.json(); } catch {}
-  const body = typeof payload?.body === 'string' ? payload.body : '장부에 새 소식이 있어요.';
-  const page = payload?.page === 'review' ? 'review' : 'transactions';
-  event.waitUntil(self.registration.showNotification('초호기', {
-    body, data: { page }, icon: new URL("unit01-icon-192.png", shell).href
+  const title = typeof payload?.title === 'string' && payload.title ? payload.title : "초호기";
+  const body = typeof payload?.body === 'string' ? payload.body : stocks ? '주식에 새 소식이 있어요.' : '장부에 새 소식이 있어요.';
+  const page = notificationPage(payload?.page);
+  event.waitUntil(self.registration.showNotification(title, {
+    body, data: { page }, icon: new URL("unit01-icon-192.png", root).href
   }));
 });
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const page = event.notification.data?.page === 'review' ? 'review' : 'transactions';
+  const page = notificationPage(event.notification.data?.page);
   const destination = new URL('#' + page, shell).href;
   event.waitUntil((async () => {
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
