@@ -3,13 +3,13 @@
   "short_name": "초호기",
   "lang": "ko",
   "id": "./",
-  "start_url": "./index.html?launch=unit01",
+  "start_url": "./index.html?launch=unit01-icon",
   "scope": "./",
   "display": "standalone",
   "theme_color": "#2c154e",
   "background_color": "#f2eafa",
   "icons": [
-    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
-    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+    { "src": "unit01-icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "unit01-icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
   ]
 }
