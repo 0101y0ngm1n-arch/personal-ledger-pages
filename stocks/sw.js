@@ -1,11 +1,11 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "2e7492d6b8e46ea7";
+const cacheName = prefix + "d8597a66e629cd75";
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
 const stocks = true;
 const root = new URL(stocks ? '../' : './', shell);
-const assets = new Set(["stocks/","stocks/index.html","stocks/manifest.webmanifest","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","assets/main-BsZsXhZS.css","assets/main-B5WSicm_.js","assets/real-mode-C53mdSR6.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, root).href));
+const assets = new Set(["stocks/","stocks/index.html","stocks/manifest.webmanifest","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","assets/main-qOuZzmTQ.css","assets/main-DBRteuPU.js","assets/real-mode-DwuTte8O.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, root).href));
 function notificationPage(value) { return stocks ? 'holdings' : value === 'review' ? 'review' : 'transactions'; }
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
@@ -38,6 +38,7 @@ self.addEventListener('fetch', event => {
 self.addEventListener('push', event => {
   let payload;
   try { payload = event.data?.json(); } catch {}
+  if (stocks ? payload?.page !== 'holdings' : payload?.page === 'holdings') return;
   const title = typeof payload?.title === 'string' && payload.title ? payload.title : "2호기";
   const body = typeof payload?.body === 'string' ? payload.body : stocks ? '주식에 새 소식이 있어요.' : '장부에 새 소식이 있어요.';
   const page = notificationPage(payload?.page);
