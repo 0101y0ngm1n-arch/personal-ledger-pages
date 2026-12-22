@@ -1,11 +1,11 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "9785f00512205a20";
+const cacheName = prefix + "99efeb7167724a44";
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
 const stocks = false;
 const root = new URL(stocks ? '../' : './', shell);
-const assets = new Set(["./","index.html","manifest.webmanifest?install=unit01-icon","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","assets/main-BzQxCEi-.css","assets/main-DQ8Kwqan.js","assets/real-mode-BdpYfuv1.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, root).href));
+const assets = new Set(["./","index.html","manifest.webmanifest?install=unit01-icon","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","assets/main-BzQxCEi-.css","assets/main-Bzc7RitB.js","assets/real-mode-CNgc0UkL.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, root).href));
 function notificationPage(value) { return stocks ? 'holdings' : value === 'review' ? 'review' : 'transactions'; }
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
