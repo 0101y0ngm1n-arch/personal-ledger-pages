@@ -3,7 +3,7 @@
   "short_name": "2호기",
   "lang": "ko",
   "id": "./",
-  "start_url": "./index.html#holdings",
+  "start_url": "./?launch=unit02-icon#holdings",
   "scope": "./",
   "display": "standalone",
   "theme_color": "#bc253b",
