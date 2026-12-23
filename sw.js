@@ -1,12 +1,12 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "25c0aa447c791d85";
+const cacheName = prefix + "2fe69f6f840c488d";
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
 const stocks = false;
 const root = new URL(stocks ? '../' : './', shell);
-const assets = new Set(["./","index.html","manifest.webmanifest?install=unit01-icon","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","assets/main-DhNXduCf.css","assets/main-KIes9VNb.js","assets/real-mode-Djfuuh0K.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, root).href));
-function notificationPage(value) { return stocks ? 'holdings' : value === 'review' ? 'review' : 'transactions'; }
+const assets = new Set(["./","index.html","manifest.webmanifest?install=unit01-icon","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","assets/main-DLdlWKRf.css","assets/main-uxuJkxUj.js","assets/real-mode-JNujc2Nu.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, root).href));
+function notificationPage(value) { return stocks ? value === 'performance' ? 'performance' : 'holdings' : value === 'review' ? 'review' : 'transactions'; }
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   await cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })));
@@ -38,7 +38,8 @@ self.addEventListener('fetch', event => {
 self.addEventListener('push', event => {
   let payload;
   try { payload = event.data?.json(); } catch {}
-  if (stocks ? payload?.page !== 'holdings' : payload?.page === 'holdings') return;
+  const stockNotification = payload?.page === 'holdings' || payload?.page === 'performance';
+  if (stocks !== stockNotification) return;
   const title = typeof payload?.title === 'string' && payload.title ? payload.title : "초호기";
   const body = typeof payload?.body === 'string' ? payload.body : stocks ? '주식에 새 소식이 있어요.' : '장부에 새 소식이 있어요.';
   const page = notificationPage(payload?.page);
