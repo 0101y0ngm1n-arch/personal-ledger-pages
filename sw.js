@@ -1,12 +1,10 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "b17bd95a1e5a9602";
+const cacheName = prefix + "2e4f85246961011e";
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
-const stocks = false;
-const root = new URL(stocks ? '../' : './', shell);
-const assets = new Set(["./","index.html","manifest.webmanifest?install=unit01-icon","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","assets/main-BpAjLjB9.css","assets/main-DKq1VkDb.js","assets/real-mode-BykKS-oH.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, root).href));
-function notificationPage(value) { return stocks ? value === 'performance' ? 'performance' : 'holdings' : value === 'review' ? 'review' : 'transactions'; }
+const root = new URL('./', shell);
+const assets = new Set(["./","index.html","manifest.webmanifest?install=unit01-icon","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","unit00-coin-192.png","assets/main-DfrLY_Sj.css","assets/CoinWorkspace-DnkuBbO3.css","assets/main-XrqHCyp3.js","assets/real-mode-CnTTgh8r.js","assets/CoinWorkspace-DSg1_P8U.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, root).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   await cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })));
@@ -35,6 +33,9 @@ self.addEventListener('fetch', event => {
     return await cache.match(url.href) || fetch(event.request);
   }));
 });
+
+const stocks = false;
+function notificationPage(value) { return stocks ? value === 'performance' ? 'performance' : 'holdings' : value === 'review' ? 'review' : 'transactions'; }
 self.addEventListener('push', event => {
   let payload;
   try { payload = event.data?.json(); } catch {}
@@ -67,3 +68,4 @@ self.addEventListener('notificationclick', event => {
     return self.clients.openWindow(destination);
   })());
 });
+

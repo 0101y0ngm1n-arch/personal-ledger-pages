@@ -1,0 +1,15 @@
+{
+  "name": "0호기",
+  "short_name": "0호기",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./?launch=unit00-icon#prices",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#ffca10",
+  "background_color": "#faf8ee",
+  "icons": [
+    { "src": "../unit00-coin-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "../unit00-coin-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}
