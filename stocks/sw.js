@@ -1,10 +1,10 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "4ef1c588884433f5";
+const cacheName = prefix + "0b71710a4d7ffb55";
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
 const root = new URL('../', shell);
-const assets = new Set(["stocks/","stocks/index.html","stocks/manifest.webmanifest","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","unit00-coin-192.png","assets/main-DfrLY_Sj.css","assets/CoinWorkspace-CEy1qdxx.css","assets/main-DFjNtVxp.js","assets/real-mode-DDU2cohE.js","assets/CoinWorkspace-BzS62XFi.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, root).href));
+const assets = new Set(["stocks/","stocks/index.html","stocks/manifest.webmanifest","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","unit00-coin-192.png","assets/main-DfrLY_Sj.css","assets/CoinWorkspace-CEy1qdxx.css","assets/AssetsPage-C63RwFqy.css","assets/main-DWwURYv2.js","assets/real-mode-CxLQJDzi.js","assets/CoinWorkspace-H2hvtFWS.js","assets/AssetsPage-DzTnoYx8.js","assets/coin-market-ZMz19ghx.js","assets/read-excel-file-Csuu1vbt.js"].map(path => new URL(path, root).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   await cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })));
