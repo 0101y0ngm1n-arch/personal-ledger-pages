@@ -1,0 +1,15 @@
+{
+  "name": "3호기 · 수면패턴",
+  "short_name": "3호기",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./?launch=unit03-icon",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#17161a",
+  "background_color": "#f2f9f5",
+  "icons": [
+    { "src": "../unit03-sleep-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "../unit03-sleep-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}
