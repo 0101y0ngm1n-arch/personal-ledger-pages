@@ -1,10 +1,10 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "00f30453ab6b355b";
+const cacheName = prefix + "1729d5d777d75323";
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
 const root = new URL('../', shell);
-const assets = new Set(["stocks/","stocks/index.html","stocks/manifest.webmanifest","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","unit00-coin-192.png","unit03-sleep-192.png","assets/index-HS6NXPZv.css","assets/styles-Q5TlhguR.css","assets/CoinWorkspace-CEy1qdxx.css","assets/AssetsPage-C63RwFqy.css","assets/index-DS4z1Vid.js","assets/main-BoWYV4Sl.js","assets/styles-Bj-0khrA.js","assets/real-mode-BDHcAts8.js","assets/CoinWorkspace-Dfdaht8U.js","assets/AssetsPage-53ZpbG2x.js","assets/coin-market--lskkHf-.js","assets/read-excel-file-Csuu1vbt.js","assets/sleep-ocr-CWWN2fMG.js"].map(path => new URL(path, root).href));
+const assets = new Set(["stocks/","stocks/index.html","stocks/manifest.webmanifest","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","unit00-coin-192.png","unit03-sleep-192.png","assets/index-HS6NXPZv.css","assets/styles-DN0kIvHC.css","assets/CoinWorkspace-DM7-vxnp.css","assets/AssetsPage-C63RwFqy.css","assets/index-BKqQ3Lss.js","assets/main-DCNXRFBi.js","assets/styles-CsIeI4SW.js","assets/real-mode-CVnr77Fr.js","assets/CoinWorkspace-CIvVMCue.js","assets/AssetsPage-CMTN0q4u.js","assets/coin-market-CJ7Mzu8a.js","assets/StockMfa-SDkC2TCl.js","assets/shield-check-C2XMHPbZ.js","assets/read-excel-file-Csuu1vbt.js","assets/sleep-ocr-BtzE_csz.js","assets/CoinHoldings-DafKhJY9.js","assets/supabase-DpMjLE40.js"].map(path => new URL(path, root).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   await cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })));
