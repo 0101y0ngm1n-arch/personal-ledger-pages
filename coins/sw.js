@@ -1,10 +1,10 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "b0e1334f42f7b6af";
+const cacheName = prefix + "0bb96d64998aba14";
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
 const root = new URL('../', shell);
-const assets = new Set(["coins/","coins/index.html","coins/manifest.webmanifest","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","unit00-coin-192.png","unit03-sleep-192.png","assets/index-HS6NXPZv.css","assets/styles-Q5TlhguR.css","assets/CoinWorkspace-DM7-vxnp.css","assets/AssetsPage-C63RwFqy.css","assets/index-DS4z1Vid.js","assets/main-fWLErgWP.js","assets/styles-Bj-0khrA.js","assets/real-mode-CjKNJiFq.js","assets/CoinWorkspace-CrARNQ4M.js","assets/supabase-Ceoni5fC.js","assets/AssetsPage-C4y23555.js","assets/coin-market--lskkHf-.js","assets/read-excel-file-Csuu1vbt.js","assets/sleep-ocr-CWWN2fMG.js","unit00-coin-32.png","unit00-coin-apple-180.png","unit00-coin-512.png"].map(path => new URL(path, root).href));
+const assets = new Set(["coins/","coins/index.html","coins/manifest.webmanifest","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","unit00-coin-192.png","unit03-sleep-192.png","assets/index-HS6NXPZv.css","assets/styles-Q5TlhguR.css","assets/CoinWorkspace-DM7-vxnp.css","assets/AssetsPage-C63RwFqy.css","assets/index-DS4z1Vid.js","assets/main-CRuYl2vu.js","assets/styles-Bj-0khrA.js","assets/real-mode-D0UyIUgX.js","assets/CoinWorkspace-Bddg6Pmu.js","assets/AssetsPage-DTXq3uLX.js","assets/coin-market--lskkHf-.js","assets/read-excel-file-Csuu1vbt.js","assets/sleep-ocr-CWWN2fMG.js","assets/CoinHoldings-BJG1G-ZJ.js","assets/supabase-DedpboXg.js","unit00-coin-32.png","unit00-coin-apple-180.png","unit00-coin-512.png"].map(path => new URL(path, root).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   await cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })));
