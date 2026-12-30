@@ -1,10 +1,10 @@
 
 const prefix = 'ledger:' + self.registration.scope + ':';
-const cacheName = prefix + "6f43545a0b735160";
+const cacheName = prefix + "711e063e28b941a5";
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
 const root = new URL('../', shell);
-const assets = new Set(["sleep/","sleep/index.html","sleep/manifest.webmanifest","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","unit00-coin-192.png","unit03-sleep-192.png","mark6-symbol-192.png","assets/index-Y61cOt9N.css","assets/index-BrA6C2QC.css","assets/index-HS6NXPZv.css","assets/main-C7aHTmRq.css","assets/ReviewChat-s_rqSt9G.css","assets/AppUpdateNotice-yXS7C6Ji.css","assets/styles-CABM3k81.css","assets/CoinWorkspace-DM7-vxnp.css","assets/AssetsPage-C63RwFqy.css","assets/index-DMaTiOCk.js","assets/index-S1Wctvw6.js","assets/index-CdGLFu7T.js","assets/main-BzpxrEuK.js","assets/ReviewChat-BWi0f25i.js","assets/chevron-right-CU4jVH4d.js","assets/preload-helper-Cc5XkYHn.js","assets/AppUpdateNotice-D0dSS6tV.js","assets/styles-BdDrRNAk.js","assets/real-mode-CBHw3BSA.js","assets/PushSettings-BTPIqqyL.js","assets/DemoMarket-s31Vn63q.js","assets/store-BC7IwS-c.js","assets/CoinWorkspace-C62Qb0TJ.js","assets/AssetsPage-Cim4vRt7.js","assets/coin-market-BatbA_tg.js","assets/MarketModelSettings-pJDgHW-6.js","assets/StockMfa-CYGvUZPN.js","assets/shield-check-DeSE3AtZ.js","assets/read-excel-file-Csuu1vbt.js","assets/sleep-ocr-BUGX759j.js","assets/CoinHoldings-Ci3nrBAe.js","assets/supabase-C-EWH5MT.js","unit03-sleep-32.png","unit03-sleep-apple-180.png","unit03-sleep-512.png"].map(path => new URL(path, root).href));
+const assets = new Set(["sleep/","sleep/index.html","sleep/manifest.webmanifest","unit01-apple-180.png","unit01-icon-192.png","unit01-icon-512.png","unit02-stock-192.png","unit02-stock-apple-180.png","unit00-coin-192.png","unit03-sleep-192.png","mark6-symbol-192.png","assets/index-BeiBJHLm.css","assets/index-D1GKnTTl.css","assets/index-HS6NXPZv.css","assets/main-C7aHTmRq.css","assets/ReviewChat-s_rqSt9G.css","assets/AppUpdateNotice-LQo_m_ZB.css","assets/styles-CABM3k81.css","assets/CoinWorkspace-DM7-vxnp.css","assets/AssetsPage-C63RwFqy.css","assets/index-B_XBHEuR.js","assets/index-BvjG5z7_.js","assets/index-BH-Vjrcg.js","assets/main-C7E7tiZY.js","assets/ReviewChat-CHAQ4lYB.js","assets/check--I6vMHk7.js","assets/chevron-right-Ckecv4iE.js","assets/preload-helper-Cc5XkYHn.js","assets/AppUpdateNotice-Mm5V7QqX.js","assets/styles-DOjbQJkv.js","assets/real-mode-CraukCEv.js","assets/PushSettings-BJmrGM8C.js","assets/DemoMarket-CYzHpJUV.js","assets/store-ORJzWEOz.js","assets/CoinWorkspace-DVlzYePn.js","assets/AssetsPage-Bo2oH69k.js","assets/coin-market-DcUX6T1c.js","assets/MarketModelSettings-DBYof8Fn.js","assets/StockMfa-L9G93b5r.js","assets/shield-check-CKRiePPc.js","assets/read-excel-file-Csuu1vbt.js","assets/sleep-ocr-DpdDqiBc.js","assets/CoinHoldings-b4lm4Uxi.js","assets/supabase-HG2sns50.js","unit03-sleep-32.png","unit03-sleep-apple-180.png","unit03-sleep-512.png"].map(path => new URL(path, root).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
   await cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })));
@@ -28,6 +28,7 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
+
   if (!assets.has(url.href)) return;
   event.respondWith(caches.open(cacheName).then(async cache => {
     return await cache.match(url.href) || fetch(event.request);
