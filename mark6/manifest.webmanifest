@@ -9,7 +9,7 @@
   "theme_color": "#091630",
   "background_color": "#edf2fa",
   "icons": [
-    { "src": "../mark6-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
-    { "src": "../mark6-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+    { "src": "../mark6-symbol-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "../mark6-symbol-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
   ]
 }
