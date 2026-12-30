@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "마크6 · 로또 분석",
+  "short_name": "마크6",
+  "lang": "ko",
+  "start_url": "./?launch=mark6-icon",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#091630",
+  "background_color": "#edf2fa",
+  "icons": [
+    { "src": "../mark6-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "../mark6-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}
